@@ -10,10 +10,12 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       
-      # 直接使用运行器自带的 Android SDK 安装指定平台
-      - name: Install Android Platform
-        run: sdkmanager "platforms;android-36"
-        
+      # 关键修复：使用 v4 并仅安装 platform-tools，避免请求已下架的 tools 包
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
+          
       - run: chmod +x gradlew
       - run: ./gradlew :app:assembleDebug
       - uses: actions/upload-artifact@v4
